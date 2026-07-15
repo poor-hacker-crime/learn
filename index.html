@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>ዘመናዊ ዲጂታል ማርኬቲንግ ኤጀንሲ</title>
+  <style>
+    :root {
+      --color-bg-dark: #111827;
+      --color-bg-light: #f9fafb;
+      --color-primary: #06b6d4;
+      --color-secondary: #a78bfa;
+      --color-btn: #10b981;
+      --color-text-dark: #f3f4f6;
+      --color-text-light: #1f2937;
+    }
+    html {
+      font-family: 'Noto Sans Ethiopic', 'Arial', sans-serif;
+      scroll-behavior: smooth;
+    }
+    body {
+      margin: 0;
+      background: var(--color-bg-dark);
+      color: var(--color-text-dark);
+      transition: background 0.3s, color 0.3s;
+      min-height: 100vh;
+    }
+    .light-mode {
+      background: var(--color-bg-light);
+      color: var(--color-text-light);
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2rem 1.5rem 1.5rem 1.5rem;
+      background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+      animation: fadeDown 1.2s cubic-bezier(0.77,0,0.175,1) 0.05s both;
+    }
+    @keyframes fadeDown {
+      from { 
+        opacity: 0;
+        transform: translateY(-48px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .logo {
+      font-size: 2rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    .toggle-btn {
+      padding: 0.5rem 1.2rem;
+      background: transparent;
+      border: 2px solid var(--color-btn);
+      border-radius: 999px;
+      color: inherit;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .toggle-btn:hover {
+      background: var(--color-btn);
+      color: white;
+    }
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 4rem 1.5rem 2rem 1.5rem;
+      text-align: center;
+      /* Animation */
+      animation: fadeUp 1.5s cubic-bezier(0.77,0,0.175,1) 0.2s both;
+    }
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(52px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .hero-title {
+      font-size: 2.5rem;
+      font-weight: bold;
+      margin: 0 0 1rem 0;
+      line-height: 1.1;
+      animation: popIn 1.5s cubic-bezier(0.77,0,0.175,1) 0.4s both;
+    }
+    @keyframes popIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.86);
+      }
+      70% {
+        opacity: 1;
+        transform: scale(1.06);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+    .hero-desc {
+      font-size: 1.25rem;
+      margin: 0 0 2rem 0;
+      max-width: 600px;
+      animation: fadeUp 1.4s cubic-bezier(0.77,0,0.175,1) 0.5s both;
+    }
+    .cta-btn {
+      padding: 1rem 2.5rem;
+      background: var(--color-btn);
+      border: none;
+      border-radius: 999px;
+      color: white;
+      font-size: 1.2rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      margin-top: 1.5rem;
+      /* Animation */
+      animation: wiggle-bounce 1.1s cubic-bezier(.71,-0.46,.56,1.51) 2.2s 1;
+    }
+    .cta-btn:hover {
+      background: #059669;
+      transform: scale(1.03);
+      animation: none;
+    }
+    @keyframes wiggle-bounce {
+      0% { transform: translateY(18px) scale(0.96);}
+      50% { transform: translateY(-10px) scale(1.06);}
+      60% { transform: translateY(-6px) scale(1.02);}
+      100% { transform: translateY(0) scale(1);}
+    }
+    .features {
+      background: rgba(23, 37, 84, 0.6);
+      border-radius: 1.5rem;
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 2rem 1rem;
+      box-shadow: 0 4px 32px rgba(0,0,0,0.07);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      animation: fadeUp 1.5s cubic-bezier(0.77,0,0.175,1) 0.6s both;
+    }
+    .feature {
+      flex: 1 1 230px;
+      min-width: 220px;
+      max-width: 260px;
+      background: rgba(30,41,59,0.95);
+      border-radius: 1rem;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      color: var(--color-text-dark);
+      opacity: 0;
+      transform: translateY(48px);
+      animation: feature-fadein 1.3s cubic-bezier(0.77,0,0.175,1) both;
+    }
+    /* Each .feature will fade in one after another using nth-child delays */
+    .feature:nth-child(1) { animation-delay: 0.85s;}
+    .feature:nth-child(2) { animation-delay: 1.10s;}
+    .feature:nth-child(3) { animation-delay: 1.35s;}
+    .feature:nth-child(4) { animation-delay: 1.60s;}
+
+    @keyframes feature-fadein {
+      0%   { opacity: 0; transform: translateY(48px) scale(0.96);}
+      80%  { opacity: 1; transform: translateY(-4px) scale(1.04);}
+      100% { opacity: 1; transform: translateY(0) scale(1);}
+    }
+    .feature-icon {
+      font-size: 2.5rem;
+      margin-bottom: 0.8rem;
+      animation: icon-bounce 0.9s cubic-bezier(.22,.61,.36,1) both;
+      /* Individual delays for icons per feature, using inherit in feature (so it combines with .feature itself); no static animation delay here (continuous bounce can be JS if desired) */
+    }
+    .feature-title,
+    .feature-desc {
+      animation: fadeInText 1.2s cubic-bezier(.22,.61,.36,1) both;
+    }
+    @keyframes fadeInText {
+      0%   { opacity: 0; transform: translateY(18px);}
+      100% { opacity: 1; transform: translateY(0);}
+    }
+    @keyframes icon-bounce {
+      0%   { transform: scale(0.5); opacity:0; }
+      50%  { transform: scale(1.20); opacity: 1;}
+      100% { transform: scale(1);}
+    }
+    .feature:nth-child(1) .feature-icon { animation-delay: 1.05s;}
+    .feature:nth-child(2) .feature-icon { animation-delay: 1.30s;}
+    .feature:nth-child(3) .feature-icon { animation-delay: 1.55s;}
+    .feature:nth-child(4) .feature-icon { animation-delay: 1.80s;}
+    .feature:nth-child(1) .feature-title,
+    .feature:nth-child(1) .feature-desc  { animation-delay: 1.15s;}
+    .feature:nth-child(2) .feature-title,
+    .feature:nth-child(2) .feature-desc  { animation-delay: 1.40s;}
+    .feature:nth-child(3) .feature-title,
+    .feature:nth-child(3) .feature-desc  { animation-delay: 1.65s;}
+    .feature:nth-child(4) .feature-title,
+    .feature:nth-child(4) .feature-desc  { animation-delay: 1.90s;}
+
+    .contact-section {
+      background: var(--color-bg-dark);
+      border-radius: 1.5rem;
+      max-width: 750px;
+      margin: 2rem auto 0 auto;
+      padding: 2.5rem 1.5rem;
+      box-shadow: 0 4px 32px rgba(0,0,0,0.08);
+      animation: fadeUp 1.7s cubic-bezier(0.77,0,0.175,1) 2.1s both;
+    }
+    .contact-title {
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-bottom: 1rem;
+      animation: popIn 1.2s cubic-bezier(0.77,0,0.175,1) 2.2s both;
+    }
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      max-width: 400px;
+      margin: 0 auto;
+      opacity: 0;
+      animation: fadeUp 1.6s cubic-bezier(0.77,0,0.175,1) 2.35s both;
+    }
+    .contact-form input,
+    .contact-form textarea {
+      padding: 0.9rem 1rem;
+      border-radius: .7rem;
+      border: 1.5px solid #374151;
+      background: #111827;
+      color: white;
+      font-size: 1rem;
+      resize: vertical;
+      transition: border 0.2s, box-shadow 0.2s;
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: var(--color-btn);
+      outline: none;
+      background: #22223b;
+      box-shadow: 0 0 0 3px rgba(16,185,129,0.13);
+      animation: glowfocus 0.5s;
+    }
+    @keyframes glowfocus {
+      from { box-shadow: 0 0 0 0 rgba(16,185,129,0);}
+      to   { box-shadow: 0 0 0 3px rgba(16,185,129,0.13);}
+    }
+    .light-mode .contact-form input,
+    .light-mode .contact-form textarea {
+      background: #f9fafb;
+      color: #1f2937;
+      border: 1.5px solid #a7a7a7;
+    }
+    .light-mode .contact-form input:focus,
+    .light-mode .contact-form textarea:focus {
+      background: #ffffff;
+    }
+    .contact-form button {
+      background: var(--color-btn);
+      border: none;
+      color: white;
+      padding: 1rem 0;
+      border-radius: 999px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      transition: background 0.2s;
+      animation: fadeUp 1.2s cubic-bezier(0.77,0,0.175,1) 2.55s both;
+    }
+    .contact-form button:hover {
+      background: #059669;
+      animation: none;
+    }
+    .footer {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 0.98rem;
+      padding: 2rem 1rem 1.2rem 1rem;
+      margin-top: 2rem;
+      border-top: 1px solid #344054;
+      background: rgba(17, 24, 39, 0.97);
+      animation: fadeInFooter 1.3s cubic-bezier(0.77,0,0.175,1) 2.7s both;
+    }
+    @keyframes fadeInFooter {
+      0%   { opacity: 0; transform: translateY(18px);}
+      100% { opacity: 1; transform: translateY(0);}
+    }
+    .light-mode .footer {
+      background: #f4f8fa;
+      color: #64748b;
+      border-top: 1px solid #e1e8ee;
+    }
+    @media (max-width: 700px) {
+      .header, .hero, .features, .contact-section, .footer {
+        padding-left: 4vw;
+        padding-right: 4vw;
+      }
+      .features {
+        flex-direction: column;
+      }
+    }
+    /* Hide spinner arrows for input type="number" on Chrome */
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    /* Animation for contact result message */
+    #contact-result {
+      opacity: 0;
+      transform: scale(0.8);
+      transition: opacity 0.4s, transform 0.4s;
+      will-change: opacity, transform;
+    }
+    #contact-result.active {
+      opacity: 1 !important;
+      transform: scale(1) !important;
+      animation: fadeBounceContact 0.85s cubic-bezier(.71,-0.46,.56,1.51) both;
+    }
+    @keyframes fadeBounceContact {
+      0%   { opacity: 0; transform: scale(0.7);}
+      80%  { opacity: 1; transform: scale(1.08);}
+      100% { opacity: 1; transform: scale(1);}
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">ዘመናዊ ዲጂታል <span style="color:var(--color-btn)">ማርኬቲንግ</span> ኤጀንሲ</div>
+    <button class="toggle-btn" id="themeToggle">ቀይር ዲዛይን</button>
+  </header>
+  <section class="hero">
+    <h1 class="hero-title">ዘመናዊ ዲጂታል ማርኬቲንግ<br>ለእቅድዎ የተሰራ</h1>
+    <div class="hero-desc">
+      አዲሱን የዲጂታል ስለማርኬቲንግ አገልግሎት ይዘዉ፣ በፈጣን ወቅት ማላገጥና በፍጹም ዉድድር ላይ የዘለፉዋት ኩባንያዎች አቀፉ ሙያዊ ውጤት ያግኙ።
+    </div>
+    <button class="cta-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">አሁን ያነጋግሩን</button>
+  </section>
+  <section class="features">
+    <div class="feature">
+      <div class="feature-icon">📈</div>
+      <div class="feature-title">የሚታወቀው ዲጂታል ማርኬቲንግ</div>
+      <div class="feature-desc">የገጹን መጎልበት እና መስተዋድድ የሚገባ ዘዴ በመጠቀም ለሴቶችና ተወላጅ ደንበኞች ድምብ ይሆናል።</div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">👩🏽‍💻</div>
+      <div class="feature-title">ኮንቴንት ፍጠርና አስተዳደር</div>
+      <div class="feature-desc">በልዩ አሠራር የተዘጋጀ ይዘት እና አዳዲስ ሀሳቦች በተገቢ ምስት ይቃረናሉ።</div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">📣</div>
+      <div class="feature-title">ማህበራዊ ሚዲያ የተዘጋጀ ዘዴ</div>
+      <div class="feature-desc">ማህበራዊ ሚዲያዎችን በቦታዎ ማስተጋባት የሚያደርጉ ስራዎች።</div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">💡</div>
+      <div class="feature-title">የተስፋፋ ሃሳቦችና ፕላን</div>
+      <div class="feature-desc">የደንበኞቻችን ግዙፍነትን የሚያበረታታ የዳሰሳ እቅድ እና ራዕይ።</div>
+    </div>
+  </section>
+  <section class="contact-section" id="contact">
+    <div class="contact-title">ያነጋግሩን</div>
+    <form class="contact-form" onsubmit="sendContactForm(event)">
+      <input type="text" name="name" placeholder="ስም" required>
+      <input type="email" name="email" placeholder="ኢሜይል" required>
+      <textarea name="message" rows="5" placeholder="መልእክትዎን ያስቀምጡ..." required></textarea>
+      <button type="submit">ላክ</button>
+    </form>
+    <div id="contact-result" style="text-align:center;margin-top:1.2rem;font-weight:600;display:none"></div>
+  </section>
+  <footer class="footer">
+    © 2024 ዘመናዊ ዲጂታል ማርኬቲንግ ኤጀንሲ — መብት የተጠበቀ
+  </footer>
+  <script>
+    // Dark/Light mode switcher
+    const body = document.body;
+    const themeBtn = document.getElementById('themeToggle');
+    let isDark = true;
+    themeBtn.addEventListener('click', () => {
+      isDark = !isDark;
+      body.classList.toggle('light-mode', !isDark);
+      themeBtn.textContent = isDark ? 'ቀይር ዲዛይን' : 'ቀይር ዲዛይን';
+    });
+    // Simple contact form send (demo only)
+    function sendContactForm(e) {
+      e.preventDefault();
+      document.querySelector('.contact-form').reset();
+      const res = document.getElementById('contact-result');
+      res.textContent = 'መልእክትዎ በተሳካ ሁኔታ ተልኳል!';
+      res.style.display = 'block';
+      setTimeout(() => { res.style.display = 'none'; }, 5000);
+    }
+  </script>
+</body>
+</html>
